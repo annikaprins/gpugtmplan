@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annika Prins – Career Journey</title>
+<meta name="description" content="Interactive career journey for Annika Prins, an enterprise account executive in agentic AI and AI infrastructure sales. Explore her career route and an anonymized deal walkthrough.">
+<meta property="og:title" content="Annika Prins – Career Journey">
+<meta property="og:description" content="Interactive career journey for Annika Prins, an enterprise account executive in agentic AI and AI infrastructure sales. Explore her career route and an anonymized deal walkthrough.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #18222d;
+  --muted: #5b6876;
+  --line: #d5dbe2;
+  --accent: #1f4fd1;
+  --accent-soft: #e3eafb;
+  --warm: #b9791a;
+  --warm-soft: #f8ecd3;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171e;
+    --surface: #19212b;
+    --ink: #e8edf2;
+    --muted: #9aa7b5;
+    --line: #2c3744;
+    --accent: #7ea0ff;
+    --accent-soft: #1f2d52;
+    --warm: #e8b04e;
+    --warm-soft: #3a2f17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171e;
+  --surface: #19212b;
+  --ink: #e8edf2;
+  --muted: #9aa7b5;
+  --line: #2c3744;
+  --accent: #7ea0ff;
+  --accent-soft: #1f2d52;
+  --warm: #e8b04e;
+  --warm-soft: #3a2f17;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1, h2, h3, h4 {
+  font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Hero */
+.hero { padding: 4.5rem 0 3rem; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 700; max-width: 14ch; }
+.hero .role { margin: 1.1rem 0 0; font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
+.hero .summary { margin: 1.5rem 0 0; max-width: 40rem; }
+
+section { padding: 2.5rem 0; }
+section > .wrap > h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 0.6rem; }
+.lede { color: var(--muted); max-width: 38rem; margin: 0 0 1.75rem; }
+.sub { font-size: 1.3rem; margin: 2.75rem 0 0.4rem; }
+.sublede { color: var(--muted); max-width: 38rem; margin: 0 0 1.25rem; }
+
+/* Skill lens */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.chip {
+  font: inherit; font-size: 0.95rem; font-weight: 500;
+  padding: 0.45rem 0.95rem; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.clear {
+  font: inherit; font-size: 0.95rem; padding: 0.45rem 0.6rem; border: 0; background: none;
+  color: var(--muted); text-decoration: underline; cursor: pointer;
+}
+
+/* Route */
+.route { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .route { grid-template-columns: 19rem 1fr; gap: 2.5rem; } }
+.rail { position: relative; display: flex; flex-direction: column; gap: 0.9rem; }
+.rail::before {
+  content: ""; position: absolute; left: 1.15rem; top: 1.5rem; bottom: 1.5rem;
+  width: 3px; background: var(--line); border-radius: 3px;
+}
+.stop {
+  position: relative; display: flex; gap: 1rem; align-items: flex-start; text-align: left;
+  font: inherit; color: inherit; background: transparent; border: 1.5px solid transparent;
+  border-radius: 14px; padding: 0.75rem 0.75rem 0.75rem 0.5rem; cursor: pointer;
+  transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+}
+.stop:hover { background: var(--surface); }
+.stop .dot {
+  flex: none; width: 1.55rem; height: 1.55rem; margin-top: 0.15rem; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--muted); z-index: 1; transition: all 0.2s;
+}
+.stop .t { display: block; font-weight: 600; line-height: 1.3; }
+.stop .c { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+.stop .when { display: inline-block; margin-top: 0.4rem; font-size: 0.85rem; color: var(--warm); font-weight: 600; }
+.stop[aria-selected="true"] { background: var(--surface); border-color: var(--accent); }
+.stop[aria-selected="true"] .dot { background: var(--accent); border-color: var(--accent); transform: scale(1.12); }
+.stop.dim { opacity: 0.4; }
+.stop.hit .dot { border-color: var(--warm); background: var(--warm-soft); }
+.stop.hit[aria-selected="true"] .dot { background: var(--accent); border-color: var(--accent); }
+
+.detail { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 1.75rem; min-height: 22rem; }
+.detail h3 { font-size: 1.7rem; }
+.detail .org { color: var(--muted); margin: 0.35rem 0 1.25rem; }
+.detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.detail li {
+  padding: 0.9rem 1rem; border-radius: 12px; border: 1.5px solid var(--line);
+  transition: background 0.2s, border-color 0.2s;
+}
+.detail li strong { display: block; font-weight: 600; margin-bottom: 0.15rem; }
+.detail li.match { background: var(--warm-soft); border-color: var(--warm); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+.tag { font-size: 0.8rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.hint { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; }
+
+/* Panels reused across the deal walkthrough */
+.panel { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 1.75rem; }
+.panel h3 { font-size: 1.5rem; margin-bottom: 0.7rem; }
+.two { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .two { grid-template-columns: 1fr 1fr; align-items: start; } }
+.list { display: flex; flex-direction: column; gap: 0.5rem; }
+.pick {
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem;
+  border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface);
+  transition: border-color 0.15s, background 0.15s, margin-left 0.2s;
+}
+.pick:hover { border-color: var(--accent); }
+.pick .bar { flex: none; width: 0.4rem; align-self: stretch; border-radius: 4px; background: var(--line); transition: background 0.2s; }
+.pick .name { font-weight: 600; }
+.pick[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); margin-left: 0.6rem; }
+.pick[aria-selected="true"] .bar { background: var(--accent); }
+
+.fields { display: grid; gap: 1rem; margin: 0; }
+.fields div { border-top: 1.5px solid var(--line); padding-top: 0.8rem; }
+.fields dt { font-weight: 600; font-size: 0.95rem; color: var(--accent); margin-bottom: 0.15rem; }
+.fields dd { margin: 0; }
+
+/* Land / expand */
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.2rem; background: var(--surface); margin-bottom: 1.25rem; }
+.seg button {
+  font: inherit; font-weight: 600; font-size: 0.95rem; border: 0; background: transparent; color: var(--muted);
+  padding: 0.5rem 1.3rem; border-radius: 999px; cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.track { height: 2.6rem; background: var(--accent-soft); border-radius: 12px; overflow: hidden; margin-bottom: 1rem; }
+.fill {
+  height: 100%; width: 22%; background: var(--accent); border-radius: 12px;
+  display: flex; align-items: center; padding: 0 0.9rem; color: var(--bg); font-weight: 600; font-size: 0.95rem;
+  white-space: nowrap; overflow: hidden; transition: width 0.7s cubic-bezier(.2,.7,.2,1);
+}
+.fill.expanded { width: 100%; }
+.outcomes { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.outcomes li { padding-left: 1.4rem; position: relative; }
+.outcomes li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--warm); }
+
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.facts li { padding: 0.8rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; }
+.facts strong { display: block; font-weight: 600; }
+.facts span { color: var(--muted); }
+
+/* Chain */
+.chain { display: grid; gap: 0.75rem; grid-template-columns: 1fr; margin-top: 1.25rem; }
+@media (min-width: 52rem) { .chain { grid-template-columns: repeat(3, 1fr); } }
+.link { position: relative; background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px; padding: 1rem; }
+.link h4 { font-size: 1rem; color: var(--accent); margin-bottom: 0.35rem; }
+.link p { margin: 0; }
+.link:not(:last-child)::after {
+  content: ""; position: absolute; width: 0.9rem; height: 0.9rem;
+  border-right: 3px solid var(--warm); border-bottom: 3px solid var(--warm);
+  bottom: -0.7rem; left: 50%; transform: translateX(-50%) rotate(45deg);
+}
+@media (min-width: 52rem) {
+  .link:not(:last-child)::after { bottom: auto; left: auto; right: -0.7rem; top: 50%; transform: translateY(-50%) rotate(-45deg); }
+}
+.takeaway { margin: 2.5rem 0 0; padding: 1.25rem 1.5rem; border-left: 4px solid var(--warm); background: var(--warm-soft); border-radius: 0 14px 14px 0; max-width: 44rem; font-size: 1.15rem; }
+
+/* Foundations */
+.found { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 46rem) { .found { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+.card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.card p { margin: 0; color: var(--muted); }
+
+footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Annika Prins</h1>
+    <p class="role">Enterprise account executive selling agentic AI and AI infrastructure to technical and founder buyers.</p>
+    <p class="summary">I took a brand-new agentic AI product from zero to its first six- and seven-figure deals in 11 months, with no acquisition and no customer base to lean on. I did it by building my own pipeline, earning the trust of CTOs, CIOs and engineering leaders, and working with Product and Engineering to get AI agents running in production. Now I want to bring that zero-to-one approach to AI infrastructure, selling compute to AI-native teams.</p>
+  </div>
+</header>
+
+<section aria-labelledby="plan-h">
+  <div class="wrap">
+    <h2 id="plan-h">My Targeted AI Infrastructure Pipeline Creation Plan</h2>
+    <p class="lede">An illustrative plan for running GPU deals at Oracle Cloud Infrastructure. I would work two very different cycles side by side: a long, multi-stakeholder enterprise cycle and a fast, technical startup cycle. Accounts are described by what they do, not named.</p>
+
+    <h3 class="sub">Two deal cycles</h3>
+    <p class="sublede">Select a cycle to see how I would run it, from first conversation to expansion.</p>
+    <div class="two">
+      <div class="list" id="arch" role="tablist" aria-label="Deal cycles" aria-orientation="vertical"></div>
+      <div class="panel" id="archbody" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <p class="takeaway">Enterprise deals are won by removing risk. Startup deals are won by speed. Both are won on fit, not on the lowest price per GPU.</p>
+  </div>
+</section>
+
+<section aria-labelledby="route-h">
+  <div class="wrap">
+    <h2 id="route-h">The route so far</h2>
+    <p class="lede">Select a stop to see what I did there. Pick a skill below to light up where I built it.</p>
+
+    <div class="chips" id="chips" role="group" aria-label="Filter by skill"></div>
+
+    <div class="route">
+      <div class="rail" id="rail" role="tablist" aria-label="Career stops" aria-orientation="vertical"></div>
+      <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <h3 class="sub">The first 30-60-90 days</h3>
+    <p class="sublede">From learning the product to converting proofs into commercial deals.</p>
+    <div class="two">
+      <div class="list" id="phases" role="tablist" aria-label="Plan phases" aria-orientation="vertical"></div>
+      <div class="panel" id="phasebody" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="deal-h">
+  <div class="wrap">
+    <h2 id="deal-h">How I run a deal</h2>
+    <p class="lede">One real deal, anonymized. The customer’s name and every figure are removed, so what’s left is the thinking.</p>
+
+    <div class="two">
+      <div>
+        <div class="seg" role="group" aria-label="Deal stage">
+          <button type="button" id="b-land" aria-pressed="true">Land</button>
+          <button type="button" id="b-expand" aria-pressed="false">Expand</button>
+        </div>
+        <div class="track" aria-hidden="true"><div class="fill" id="fill">Initial footprint</div></div>
+        <div class="panel" id="stagebody" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <h3>Who I was selling to</h3>
+        <ul class="facts">
+          <li><strong>A regulated operator of critical infrastructure</strong><span>Accountable for reliable service across a whole region, under strict compliance rules.</span></li>
+          <li><strong>Cloud-cautious and security-skeptical</strong><span>Cloud hosting had only recently become permitted, so the move was new and sensitive, and AI raised more doubts.</span></li>
+          <li><strong>Saw us as “just ticketing”</strong><span>Their picture of the platform was narrow, and a strategic story had to overcome it.</span></li>
+          <li><strong>A rigid, RFP-driven process</strong><span>The evaluation centered on a feature checklist, which left little room to show strategic value.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Four moves that turned an RFP into a partnership</h3>
+    <p class="sublede">Select a move to see what I did, why it worked and what came of it.</p>
+    <div class="two">
+      <div class="list" id="moves" role="tablist" aria-label="Strategic moves" aria-orientation="vertical"></div>
+      <div class="panel" id="movebody" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <h3 class="sub">How governance pain became the business case</h3>
+    <p class="sublede">Audits, change control and license spend made the case. Pick a driver to follow it through.</p>
+    <div class="list" id="drivers" role="tablist" aria-label="Business drivers"></div>
+    <div class="chain" id="chain" role="tabpanel" aria-live="polite"></div>
+
+    <p class="takeaway">The pattern: sell the problem the buyer is accountable for, not the product they asked about.</p>
+  </div>
+</section>
+
+<section aria-labelledby="found-h">
+  <div class="wrap">
+    <h2 id="found-h">Foundations</h2>
+    <p class="lede">Where the habits of research, leadership and teamwork came from.</p>
+    <div class="found">
+      <div class="card">
+        <h3>University of Virginia</h3>
+        <p>Bachelor of Arts at the Frank Batten School of Public Policy and Leadership. Graduated with high distinction and made the Dean’s List.</p>
+      </div>
+      <div class="card">
+        <h3>Club basketball</h3>
+        <p>President, coach and point guard. Led and coached the team to regional and national club championship titles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built from my resume and a deal review, with names, contact details and figures left out on purpose. Ask me for the rest.</div>
+</footer>
+
+<script>
+(function () {
+  var SKILLS = {
+    prospecting: "Research-led prospecting",
+    value: "Value selling",
+    exec: "Executive engagement",
+    multi: "Multi-threaded deals",
+    orch: "Technical validation",
+    newlogo: "New-logo sales",
+    pricing: "Pricing and negotiation",
+    reg: "Regulated industries",
+    product: "Product partnership",
+    ai: "Agentic AI",
+    build: "Building programs and playbooks"
+  };
+
+  var STOPS = [
+    {
+      title: "Senior Enterprise Sales Associate, State and Local Government",
+      org: "ServiceNow",
+      when: "The starting chapter",
+      points: [
+        { h: "Pipeline built on research", t: "Generated enterprise pipeline across key state and local government accounts through research-driven outbound.", s: ["prospecting", "newlogo"] },
+        { h: "A national program from scratch", t: "Founded a national program for school districts, secured the company’s first large deals across major districts, and won the National Enterprise Pitch Competition.", s: ["build", "newlogo"] }
+      ]
+    },
+    {
+      title: "Senior Account Executive, New Logo (Regulated Industries)",
+      org: "ServiceNow",
+      when: "The growth chapter",
+      points: [
+        { h: "Steady over-performance", t: "Beat targets in back-to-back fiscal years through new-logo sales, and was named Account Executive of the Quarter for new-logo volume.", s: ["newlogo", "reg"] },
+        { h: "Technical validation and executive selling", t: "Orchestrated technical evaluations and executive alignment across Solutions Consulting, Partners and Customer Success to close with CIOs and CISOs, including moving a highly regulated customer from on-premises to the cloud.", s: ["orch", "exec", "reg", "multi"] },
+        { h: "A repeatable way to sell value", t: "Designed the Executive Value Workshop, which turns business priorities into quantified, investment-ready AI roadmaps. The regional team adopted it as its standard for new business.", s: ["value", "exec", "build", "ai"] }
+      ]
+    },
+    {
+      title: "Founding Strategic Account Executive, Autonomous IT Agents",
+      org: "Salesforce",
+      when: "The current chapter",
+      points: [
+        { h: "Pipeline from zero", t: "Built pipeline from nothing for a newly launched agentic AI product, with no acquisition and no existing customer base, and closed its first six- and seven-figure deals within 11 months.", s: ["prospecting", "newlogo", "ai"] },
+        { h: "Playbooks and go-to-market", t: "Developed outbound playbooks, competitive positioning and value-based messaging from scratch, creating a repeatable motion for autonomous IT and HR agents.", s: ["build", "prospecting", "ai"] },
+        { h: "The Executive Value Framework", t: "Created it to quantify the return on AI and guide build-versus-buy decisions. It was adopted across the entire emerging business unit.", s: ["value", "exec", "ai", "build"] },
+        { h: "Pricing and negotiation", t: "Aligned consumption and ROI models with contract pricing in complex negotiations, keeping deal margins healthy.", s: ["pricing", "value"] },
+        { h: "Partnership with Product and Engineering", t: "Turns complex technical requirements into roadmap recommendations and production deployment plans.", s: ["product", "ai"] }
+      ]
+    }
+  ];
+
+  /* Newest role first, then back to the start */
+  STOPS.reverse();
+
+  var STAGES = {
+    land: {
+      label: "Initial footprint",
+      title: "Land",
+      body: "A core relationship built on IT service management only. It was a modest start, but it earned trust and a seat at the table.",
+      outcomes: []
+    },
+    expand: {
+      label: "Governance partnership",
+      title: "Expand",
+      body: "Scope grew into discovery, service mapping and event management, plus hardware and software asset management, all sold as governance rather than ticketing.",
+      outcomes: [
+        "New business grew many times over the first purchase.",
+        "A multi-year AI roadmap was secured.",
+        "Several further expansion plays were identified.",
+        "My position shifted from ticketing vendor to governance partner."
+      ]
+    }
+  };
+
+  var MOVES = [
+    {
+      n: "Reframe the security question",
+      did: "Pointed to industry wins in innovation, governance and resilience instead of debating cloud risk.",
+      why: "It moved the conversation from “is it safe?” to “what do we gain?”",
+      out: "Skeptics became champions, and security and compliance leaders began to see the platform as the future for operators like them."
+    },
+    {
+      n: "Push back on the RFP",
+      did: "Before responding, asked the service management portfolio owner and the CTO why each requirement existed.",
+      why: "It surfaced the governance and cost drivers the RFP never asked about.",
+      out: "Scope widened well past the original request, and the deal grew many times over."
+    },
+    {
+      n: "Win a sponsor",
+      did: "Partnered with the CTO through a regular working cadence, in-person working sessions and tailored marketing events.",
+      why: "The CTO became the internal sponsor, and I always had value-adds ready to point back to late in the cycle.",
+      out: "An internal champion, and leverage already in place when the negotiation began."
+    },
+    {
+      n: "Thread the whole organization",
+      did: "Engaged technical teams, their auditors, procurement, legal, compliance and on-site operations staff, and mapped each group’s priorities, concerns and value-adds.",
+      why: "No one could surprise the deal from a room I wasn’t in.",
+      out: "A healthy pipeline of further opportunities across AI agents, operational technology management, and compliance and security."
+    }
+  ];
+
+  var DRIVERS = [
+    {
+      n: "Audit readiness and cloud migration",
+      a: "Clean configuration and asset data to prove control over what is in the environment.",
+      s: "Discovery and event management.",
+      x: "Policy management, third-party risk management and operational technology management."
+    },
+    {
+      n: "Onboarding and offboarding risk",
+      a: "Reliable asset lifecycles to reduce risk whenever people join and leave.",
+      s: "Hardware asset lifecycle management.",
+      x: "An AI assistant and agents that automate the asset lifecycle."
+    },
+    {
+      n: "Cost reduction",
+      a: "Visibility into software license spend and unused licenses.",
+      s: "Software asset management.",
+      x: "Agents that automate license cost integration and oversight."
+    }
+  ];
+
+  var active = {};
+  var selStop = 0, selMove = 0, selDriver = 0, stage = "land";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  /* Career route */
+  function stopSkills(st) {
+    var o = {};
+    st.points.forEach(function (p) { p.s.forEach(function (k) { o[k] = true; }); });
+    return Object.keys(o);
+  }
+  function anyActive() { return Object.keys(active).length > 0; }
+  function matches(list) { return list.some(function (k) { return active[k]; }); }
+
+  function renderChips() {
+    var c = $("chips");
+    c.innerHTML = "";
+    Object.keys(SKILLS).forEach(function (k) {
+      var b = el("button", "chip", SKILLS[k]);
+      b.type = "button";
+      b.setAttribute("aria-pressed", active[k] ? "true" : "false");
+      b.addEventListener("click", function () {
+        if (active[k]) delete active[k]; else active[k] = true;
+        renderRoute();
+      });
+      c.appendChild(b);
+    });
+    if (anyActive()) {
+      var x = el("button", "clear", "Clear filter");
+      x.type = "button";
+      x.addEventListener("click", function () { active = {}; renderRoute(); });
+      c.appendChild(x);
+    }
+  }
+
+  function renderRail() {
+    var r = $("rail");
+    r.innerHTML = "";
+    STOPS.forEach(function (st, i) {
+      var hit = anyActive() && matches(stopSkills(st));
+      var b = el("button", "stop" + (hit ? " hit" : "") + (anyActive() && !hit ? " dim" : ""));
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selStop ? "true" : "false");
+      b.appendChild(el("span", "dot"));
+      var wrap = el("span");
+      wrap.appendChild(el("span", "t", st.title));
+      wrap.appendChild(el("span", "c", st.org));
+      wrap.appendChild(el("span", "when", st.when));
+      b.appendChild(wrap);
+      b.addEventListener("click", function () { selStop = i; renderRail(); renderDetail(); });
+      r.appendChild(b);
+    });
+  }
+
+  function renderDetail() {
+    var st = STOPS[selStop], d = $("detail");
+    d.innerHTML = "";
+    d.appendChild(el("h3", "", st.title));
+    d.appendChild(el("p", "org", st.org + " · " + st.when));
+    var ul = el("ul");
+    st.points.forEach(function (p) {
+      var li = el("li", anyActive() && matches(p.s) ? "match" : "");
+      li.appendChild(el("strong", "", p.h));
+      li.appendChild(el("span", "", p.t));
+      var tags = el("div", "tags");
+      p.s.forEach(function (k) { tags.appendChild(el("span", "tag", SKILLS[k])); });
+      li.appendChild(tags);
+      ul.appendChild(li);
+    });
+    d.appendChild(ul);
+    if (anyActive()) d.appendChild(el("p", "hint", "Highlighted items match the skills you picked."));
+  }
+
+  function renderRoute() { renderChips(); renderRail(); renderDetail(); }
+
+  /* Land and expand */
+  function renderStage() {
+    var s = STAGES[stage];
+    $("fill").textContent = s.label;
+    $("fill").className = "fill" + (stage === "expand" ? " expanded" : "");
+    $("b-land").setAttribute("aria-pressed", stage === "land" ? "true" : "false");
+    $("b-expand").setAttribute("aria-pressed", stage === "expand" ? "true" : "false");
+    var body = $("stagebody");
+    body.innerHTML = "";
+    body.appendChild(el("h3", "", s.title));
+    body.appendChild(el("p", "", s.body));
+    if (s.outcomes.length) {
+      var ul = el("ul", "outcomes");
+      s.outcomes.forEach(function (o) { ul.appendChild(el("li", "", o)); });
+      body.appendChild(ul);
+    }
+  }
+  $("b-land").addEventListener("click", function () { stage = "land"; renderStage(); });
+  $("b-expand").addEventListener("click", function () { stage = "expand"; renderStage(); });
+
+  /* Moves */
+  function renderMoves() {
+    var l = $("moves");
+    l.innerHTML = "";
+    MOVES.forEach(function (m, i) {
+      var b = el("button", "pick");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selMove ? "true" : "false");
+      b.appendChild(el("span", "bar"));
+      b.appendChild(el("span", "name", m.n));
+      b.addEventListener("click", function () { selMove = i; renderMoves(); renderMoveBody(); });
+      l.appendChild(b);
+    });
+  }
+  function renderMoveBody() {
+    var m = MOVES[selMove], b = $("movebody");
+    b.innerHTML = "";
+    b.appendChild(el("h3", "", m.n));
+    var dl = el("dl", "fields");
+    [["What I did", m.did], ["Why it worked", m.why], ["What came of it", m.out]].forEach(function (r) {
+      var d = el("div");
+      d.appendChild(el("dt", "", r[0]));
+      d.appendChild(el("dd", "", r[1]));
+      dl.appendChild(d);
+    });
+    b.appendChild(dl);
+  }
+
+  /* Drivers */
+  function renderDrivers() {
+    var l = $("drivers");
+    l.innerHTML = "";
+    DRIVERS.forEach(function (d, i) {
+      var b = el("button", "pick");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selDriver ? "true" : "false");
+      b.appendChild(el("span", "bar"));
+      b.appendChild(el("span", "name", d.n));
+      b.addEventListener("click", function () { selDriver = i; renderDrivers(); renderChain(); });
+      l.appendChild(b);
+    });
+  }
+  function renderChain() {
+    var d = DRIVERS[selDriver], c = $("chain");
+    c.innerHTML = "";
+    [["What I aligned", d.a], ["Scope secured", d.s], ["What it set up next", d.x]].forEach(function (r) {
+      var k = el("div", "link");
+      k.appendChild(el("h4", "", r[0]));
+      k.appendChild(el("p", "", r[1]));
+      c.appendChild(k);
+    });
+  }
+
+  /* Example pipeline plan */
+  var ARCH = [
+    {
+      n: "Enterprise cycle: regulated life-sciences company",
+      what: "A large life-sciences company building AI for research and clinical work. Its data is sensitive and tightly regulated, its core systems run on enterprise software, and it needs dependable GPU capacity for programs the business has already committed to.",
+      who: "CIO, CTO, head of AI and data science and head of infrastructure, plus security, compliance, procurement and legal. A senior research sponsor owns the use case.",
+      pains: [
+        "Sensitive data that is hard to move, so compute has to come to the data under strict compliance rules.",
+        "AI efforts scattered across business units, with no shared and dependable GPU capacity.",
+        "Capacity that must be guaranteed for planned programs, not hoped for.",
+        "A cost story finance can defend against current options."
+      ],
+      angle: "“Which AI programs on your roadmap depend on guaranteed GPU capacity, and what does a delay cost you? Where does your most sensitive data live today, and what would it take to train and serve against it without moving it?”",
+      why: [
+        "Bare metal GPU shapes with both NVIDIA and AMD accelerators, free of virtualization overhead.",
+        "Low-latency RDMA cluster networking built for distributed training.",
+        "One architecture from a small cluster to very large ones, so a first project does not need a rewrite to grow.",
+        "The option to run the full cloud inside the customer’s own data center when sovereignty or residency rules demand it.",
+        "Closeness to the data and applications the customer already runs on Oracle."
+      ],
+      stages: [
+        { h: "Map", t: "Find the executive who owns the AI program and the research sponsor who needs it. Build the buyer map early, including security, compliance, procurement and legal." },
+        { h: "Discover", t: "Work with solutions architects on the workload, where the data lives, the compliance boundary and the network path." },
+        { h: "Prove", t: "Run a bounded proof on a small cluster that measures time to train, cost per training run and fit with security requirements." },
+        { h: "Build the case", t: "Create the total-cost-of-ownership and ROI model with the customer’s finance team, set against their current options." },
+        { h: "Structure the deal", t: "Negotiate reserved capacity with committed spend over multiple years, with procurement, legal and security reviews running in parallel instead of in sequence." },
+        { h: "Land and expand", t: "Start with the first cluster, then grow into more regions, storage, data and AI services." }
+      ],
+      commercial: "Multi-year reserved GPU capacity with committed spend, expanding across regions and services.",
+      risk: "Security review and capacity timing can stall a long cycle. I start both conversations in the first weeks and tie delivery dates to the customer’s own program milestones, so the timeline is shared.",
+      metric: "Committed spend, time to first production workload, and cost per completed training run."
+    },
+    {
+      n: "Startup cycle: AI-native company moving to production",
+      what: "An AI-native startup that has found a market and is moving from experiments to production. Its models are its product, its engineering team is small and sharp, and usage is growing faster than its current capacity.",
+      who: "Founder or CTO, head of ML infrastructure, and the finance lead once usage and margins start to matter.",
+      pains: [
+        "Getting GPU capacity quickly, on terms that do not lock in too much too early.",
+        "Consistent performance for distributed training and fast inference as usage grows.",
+        "Keeping gross margins healthy as compute becomes the largest cost.",
+        "Scaling without re-architecting every time the cluster grows."
+      ],
+      angle: "“Where are you hitting limits today: capacity, performance or cost? If your usage doubled next quarter, what would break first?”",
+      why: [
+        "Bare metal GPUs and fast cluster networking, so training behaves consistently from a small cluster to a large one.",
+        "A path from a few GPUs to very large clusters without switching platforms.",
+        "Startup-program benefits and trial options to prove the fit before a large commitment.",
+        "Introductions to Oracle’s enterprise customers where there is a real fit."
+      ],
+      stages: [
+        { h: "Spot the signal", t: "Watch for funding news, model launches, infrastructure hiring and public complaints about capacity, then reach the technical leader with a specific hypothesis." },
+        { h: "Technical first call", t: "Understand the workload and the bottleneck in the first conversation, and bring a solutions architect in right away." },
+        { h: "Fast proof", t: "Offer a small cluster to benchmark their real workload, measuring time to train, throughput and cost per run." },
+        { h: "Start flexible", t: "Begin with on-demand capacity or a short commitment, using startup-program benefits where eligible, so the first yes is easy." },
+        { h: "Scale", t: "As usage proves out, convert to reserved capacity at better economics and plan the next tier of growth early." },
+        { h: "Compound", t: "Introduce enterprise customers where there is a fit, turning the startup into a reference as it grows." }
+      ],
+      commercial: "Start small on flexible terms, then convert to reserved capacity as usage proves out.",
+      risk: "Purpose-built GPU clouds can undercut on raw price. I win on network performance, a clear path to scale and access to enterprise customers, and I keep customers from reserving more capacity than they can use.",
+      metric: "Time to first production workload, cost per training run or per inference, and growth in committed capacity."
+    }
+  ];
+
+  var PHASES = [
+    {
+      n: "Days 1–30: Learn and map",
+      acts: [
+        "Learn the platform’s capacity options, pricing structure, lead times and differentiators with solutions architects, deal desk and capacity planning.",
+        "Build the named-account map by workload and bottleneck, not by funding news.",
+        "Write a hypothesis for each archetype and test it with the technical team.",
+        "Draft tailored opening angles and have product and solutions review them."
+      ],
+      out: "An account map, a buyer map and reviewed outreach for each archetype."
+    },
+    {
+      n: "Days 31–60: Engage and prove",
+      acts: [
+        "Start outreach that leads with the buyer’s bottleneck instead of GPU price.",
+        "Run discovery, then scope one proof per archetype: a research-workload benchmark, a cost and latency benchmark, and a dedicated training-cluster evaluation.",
+        "Multi-thread each account across the technical lead, infrastructure and finance."
+      ],
+      out: "Active discovery in every archetype, at least one proof scoped, and documented pipeline."
+    },
+    {
+      n: "Days 61–90: Convert and scale",
+      acts: [
+        "Turn proofs into proposals that fit each motion: a small committed workload with a path to grow, a deal tied to benchmark results, or a dedicated cluster that grows into longer commitments.",
+        "Bring deal desk and finance in early on term, capacity, SLAs, delivery timelines and pricing.",
+        "Write mutual plans with dates, and record what each proof taught the team."
+      ],
+      out: "Strategic opportunities in late stages, a short repeatable playbook per archetype, and a forecast I can defend."
+    }
+  ];
+
+  var selArch = 0, selPhase = 0;
+
+  function renderArchList() {
+    var l = $("arch");
+    l.innerHTML = "";
+    ARCH.forEach(function (a, i) {
+      var b = el("button", "pick");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selArch ? "true" : "false");
+      b.appendChild(el("span", "bar"));
+      b.appendChild(el("span", "name", a.n));
+      b.addEventListener("click", function () { selArch = i; renderArchList(); renderArchBody(); });
+      l.appendChild(b);
+    });
+  }
+  function renderArchBody() {
+    var a = ARCH[selArch], b = $("archbody");
+    b.innerHTML = "";
+    b.appendChild(el("h3", "", a.n));
+    b.appendChild(el("p", "", a.what));
+    var dl = el("dl", "fields");
+    function bullets(items) {
+      var ul = el("ul", "outcomes");
+      items.forEach(function (x) { ul.appendChild(el("li", "", x)); });
+      return ul;
+    }
+    function row(label, content) {
+      var d = el("div");
+      d.appendChild(el("dt", "", label));
+      var dd = el("dd");
+      if (typeof content === "string") dd.textContent = content; else dd.appendChild(content);
+      d.appendChild(dd);
+      dl.appendChild(d);
+    }
+    row("Who I would target", a.who);
+    row("Where the pain is", bullets(a.pains));
+    row("How I would open", a.angle);
+    row("Why Oracle fits", bullets(a.why));
+    var ul = el("ul", "outcomes");
+    a.stages.forEach(function (st) {
+      var li = el("li");
+      li.appendChild(el("strong", "", st.h + ": "));
+      li.appendChild(document.createTextNode(st.t));
+      ul.appendChild(li);
+    });
+    row("How the cycle runs", ul);
+    row("Commercial shape", a.commercial);
+    row("Biggest risk, and my answer", a.risk);
+    row("Key metric", a.metric);
+    b.appendChild(dl);
+  }
+
+  function renderPhaseList() {
+    var l = $("phases");
+    l.innerHTML = "";
+    PHASES.forEach(function (p, i) {
+      var b = el("button", "pick");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === selPhase ? "true" : "false");
+      b.appendChild(el("span", "bar"));
+      b.appendChild(el("span", "name", p.n));
+      b.addEventListener("click", function () { selPhase = i; renderPhaseList(); renderPhaseBody(); });
+      l.appendChild(b);
+    });
+  }
+  function renderPhaseBody() {
+    var p = PHASES[selPhase], b = $("phasebody");
+    b.innerHTML = "";
+    b.appendChild(el("h3", "", p.n));
+    var ul = el("ul", "outcomes");
+    p.acts.forEach(function (x) { ul.appendChild(el("li", "", x)); });
+    b.appendChild(ul);
+    var dl = el("dl", "fields");
+    var d = el("div");
+    d.appendChild(el("dt", "", "What it produces"));
+    d.appendChild(el("dd", "", p.out));
+    dl.appendChild(d);
+    b.appendChild(dl);
+  }
+
+  renderRoute();
+  renderStage();
+  renderMoves(); renderMoveBody();
+  renderDrivers(); renderChain();
+  renderArchList(); renderArchBody();
+  renderPhaseList(); renderPhaseBody();
+})();
+</script>
+</body>
+</html>
